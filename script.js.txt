@@ -1,0 +1,164 @@
+script.js
+
+
+const books = [
+  { title: 'The Alchemist', author: 'Paulo Coelho', category: 'Fiction', isbn: '978-0-06-231500-7', quantity: 4 },
+  { title: 'Atomic Habits', author: 'James Clear', category: 'Self Help', isbn: '978-0-73-521129-2', quantity: 6 },
+  { title: 'Clean Code', author: 'Robert C. Martin', category: 'Technology', isbn: '978-0-13-235088-4', quantity: 5 },
+  { title: 'The Psychology of Money', author: 'Morgan Housel', category: 'Finance', isbn: '978-0-85-708-0', quantity: 3 }
+];
+
+const members = [
+  { name: 'Aanya Patel', id: 'M-101', booksIssued: 2 },
+  { name: 'Rahul Sharma', id: 'M-102', booksIssued: 1 },
+  { name: 'Meera Nair', id: 'M-103', booksIssued: 3 }
+];
+
+const issues = [
+  { member: 'Aanya Patel', book: 'The Alchemist', dueDate: '2026-07-29', status: 'active' },
+  { member: 'Rahul Sharma', book: 'Atomic Habits', dueDate: '2026-07-22', status: 'overdue' },
+  { member: 'Meera Nair', book: 'Clean Code', dueDate: '2026-07-31', status: 'active' }
+];
+
+const catalogGrid = document.getElementById('catalogGrid');
+const issueTableBody = document.getElementById('issueTableBody');
+const memberList = document.getElementById('memberList');
+const searchInput = document.getElementById('searchInput');
+const totalBooksStat = document.getElementById('totalBooksStat');
+const memberCountStat = document.getElementById('memberCountStat');
+const issuedCountStat = document.getElementById('issuedCountStat');
+const overdueStat = document.getElementById('overdueStat');
+
+function renderCatalog(filterText = '') {
+  const filteredBooks = books.filter((book) => {
+    const search = filterText.toLowerCase();
+    return (
+      book.title.toLowerCase().includes(search) ||
+      book.author.toLowerCase().includes(search) ||
+      book.category.toLowerCase().includes(search)
+    );
+  });
+
+  catalogGrid.innerHTML = filteredBooks
+    .map(
+      (book) => `
+        <article class="book-card">
+          <h4>${book.title}</h4>
+          <div class="book-meta">
+            <div>Author: ${book.author}</div>
+            <div>Category: ${book.category}</div>
+            <div>ISBN: ${book.isbn}</div>
+            <div>Copies: ${book.quantity}</div>
+          </div>
+          <span class="badge">Available</span>
+        </article>
+      `
+    )
+    .join('');
+}
+
+function renderIssues() {
+  issueTableBody.innerHTML = issues
+    .map(
+      (issue) => `
+        <tr>
+          <td>${issue.member}</td>
+          <td>${issue.book}</td>
+          <td>${issue.dueDate}</td>
+          <td><span class="status ${issue.status}">${issue.status === 'overdue' ? 'Overdue' : 'Active'}</span></td>
+          <td><button class="btn btn-secondary" onclick="returnIssue('${issue.member}', '${issue.book}')">Return</button></td>
+        </tr>
+      `
+    )
+    .join('');
+}
+
+function renderMembers() {
+  memberList.innerHTML = members
+    .map(
+      (member) => `
+        <div class="member-item">
+          <div>
+            <div class="member-name">${member.name}</div>
+            <div class="member-meta">ID: ${member.id}</div>
+          </div>
+          <div class="member-meta">Books Issued: ${member.booksIssued}</div>
+        </div>
+      `
+    )
+    .join('');
+}
+
+function updateStats() {
+  totalBooksStat.textContent = books.length;
+  memberCountStat.textContent = members.length;
+  issuedCountStat.textContent = issues.length;
+  overdueStat.textContent = issues.filter((issue) => issue.status === 'overdue').length;
+}
+
+function returnIssue(memberName, bookName) {
+  const issueIndex = issues.findIndex((issue) => issue.member === memberName && issue.book === bookName);
+  if (issueIndex >= 0) {
+    issues.splice(issueIndex, 1);
+    renderIssues();
+    updateStats();
+  }
+}
+
+document.getElementById('bookForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const newBook = {
+    title: document.getElementById('title').value,
+    author: document.getElementById('author').value,
+    category: document.getElementById('category').value,
+    isbn: document.getElementById('isbn').value,
+    quantity: Number(document.getElementById('quantity').value)
+  };
+
+  books.push(newBook);
+  renderCatalog();
+  updateStats();
+  this.reset();
+});
+
+document.getElementById('issueForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const memberName = document.getElementById('memberName').value;
+  const bookTitle = document.getElementById('issueBookTitle').value;
+  const dueDate = document.getElementById('dueDate').value;
+
+  issues.push({
+    member: memberName,
+    book: bookTitle,
+    dueDate,
+    status: 'active'
+  });
+
+  members.push({
+    name: memberName,
+    id: `M-${Math.floor(100 + Math.random() * 900)}`,
+    booksIssued: 1
+  });
+
+  renderIssues();
+  renderMembers();
+  updateStats();
+  this.reset();
+});
+
+searchInput.addEventListener('input', (event) => renderCatalog(event.target.value));
+
+document.getElementById('quickAddBtn').addEventListener('click', () => {
+  document.getElementById('title').focus();
+});
+
+document.getElementById('issueBtn').addEventListener('click', () => {
+  document.getElementById('memberName').focus();
+});
+
+renderCatalog();
+renderIssues();
+renderMembers();
+updateStats();

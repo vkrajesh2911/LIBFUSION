@@ -1,0 +1,174 @@
+index.html
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">📚</div>
+        <div>
+          <h1>BookNest</h1>
+          <p>Library Management System</p>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#issues">Issue Desk</a>
+        <a href="#members">Members</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero card">
+        <div class="hero-content">
+          <span class="eyebrow">Smart Library Operations</span>
+          <h2>Manage books, members, and circulation in one organized workspace.</h2>
+          <p>
+            A neat and modern dashboard crafted for schools, colleges, and community libraries.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="quickAddBtn">Add New Book</button>
+            <button class="btn btn-secondary" id="issueBtn">Issue a Book</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Total Books</span>
+            <strong id="totalBooksStat">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Active Members</span>
+            <strong id="memberCountStat">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Books Issued</span>
+            <strong id="issuedCountStat">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Overdue</span>
+            <strong id="overdueStat">0</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-grid" id="dashboard">
+        <article class="card panel">
+          <div class="section-head">
+            <h3>Add a New Book</h3>
+            <span class="pill">Catalog Update</span>
+          </div>
+
+          <form id="bookForm" class="form-grid">
+            <label>
+              Book Title
+              <input type="text" id="title" placeholder="e.g. The Alchemist" required />
+            </label>
+            <label>
+              Author
+              <input type="text" id="author" placeholder="Author name" required />
+            </label>
+            <label>
+              Category
+              <input type="text" id="category" placeholder="Fiction / Science" required />
+            </label>
+            <label>
+              ISBN
+              <input type="text" id="isbn" placeholder="978-1-2345-6789" required />
+            </label>
+            <label>
+              Quantity
+              <input type="number" id="quantity" min="1" value="1" required />
+            </label>
+            <button type="submit" class="btn btn-primary full-width">Save Book</button>
+          </form>
+        </article>
+
+        <article class="card panel">
+          <div class="section-head">
+            <h3>Issue Book</h3>
+            <span class="pill">Quick Transaction</span>
+          </div>
+
+          <form id="issueForm" class="form-grid">
+            <label>
+              Member Name
+              <input type="text" id="memberName" placeholder="Enter member" required />
+            </label>
+            <label>
+              Book Title
+              <input type="text" id="issueBookTitle" placeholder="Choose book" required />
+            </label>
+            <label>
+              Due Date
+              <input type="date" id="dueDate" required />
+            </label>
+            <button type="submit" class="btn btn-secondary full-width">Issue Now</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="card panel" id="catalog">
+        <div class="section-head">
+          <h3>Library Catalog</h3>
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Search by title or author" />
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </section>
+
+      <section class="two-column" id="issues">
+        <article class="card panel">
+          <div class="section-head">
+            <h3>Issue History</h3>
+            <span class="pill">Live Records</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Book</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="issueTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card panel" id="members">
+          <div class="section-head">
+            <h3>Member Directory</h3>
+            <span class="pill">Active List</span>
+          </div>
+          <div class="member-list" id="memberList"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
